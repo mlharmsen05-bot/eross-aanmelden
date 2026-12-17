@@ -87,7 +87,24 @@ Gebruik daarna de knop *Testmail versturen* onderaan de beheerpagina.
 
 Alle gegevens staan in één SQLite-bestand: `data/aanmeldingen.db`. Maak daar regelmatig een back-up van.
 
-## Online zetten
+## Online zetten met Render
+
+De repository bevat een `render.yaml`, waarmee Render alles in één keer instelt.
+
+1. Maak een account op [render.com](https://render.com) en koppel je GitHub-account.
+2. Kies **New → Blueprint** en selecteer de repository `eross-aanmelden`.
+3. Vul in het formulier in:
+   - `ADMIN_PASSWORD`: een sterk wachtwoord voor `/admin`
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`: de gegevens van je maildienst (zie "E-mail instellen")
+4. Klik **Apply**. Na een paar minuten staat de site op `https://eross-aanmelden.onrender.com` (of een vergelijkbaar adres).
+5. Ga naar `/admin`, log in en verstuur onderaan een testmail.
+
+Kosten: het *Starter*-plan (ca. $7 per maand) plus 1 GB opslag (ca. $0,25 per maand).
+Elke wijziging op de `main`-branch wordt automatisch online gezet.
+Eigen domein (bijv. `aanmelden.erossrunning.nl`)? Voeg het toe onder **Settings → Custom Domains**
+en zet daarna `BASE_URL` op dat adres.
+
+## Online zetten (andere hosting)
 
 Elke host die Node.js of Docker draait werkt, bijvoorbeeld Render, Railway, Fly.io
 of een eigen VPS. Belangrijk: zorg voor **blijvende opslag** (een "volume" / "persistent disk")

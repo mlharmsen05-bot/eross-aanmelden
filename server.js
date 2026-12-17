@@ -151,6 +151,12 @@ function loginFailed(ip) {
 
 /* ---------------- publiek ---------------- */
 
+// Voor de hostingdienst: controleert of de app en de database werken.
+app.get('/healthz', (req, res) => {
+  Events.published();
+  res.type('text').send('ok');
+});
+
 app.get('/', (req, res) => {
   res.send(V.publicIndex(Events.published()));
 });
