@@ -183,7 +183,7 @@
     return `
       ${waitlist ? `<div class="notice">Dit evenement is vol. Je kunt je wel aanmelden voor de <strong>wachtlijst</strong>${ev.waitCount ? ` (er ${ev.waitCount === 1 ? 'staat' : 'staan'} nu ${ev.waitCount} ${ev.waitCount === 1 ? 'persoon' : 'mensen'} op)` : ''}. Komt er een plek vrij, dan krijg je die automatisch en ontvang je een e-mail.</div>` : ''}
       <form class="card form formcard" id="regForm" novalidate>
-        <h2>${waitlist ? 'Op de wachtlijst' : 'Schrijf je in'}</h2>
+        <h2>${waitlist ? 'Op de <span class="serif">wachtlijst</span>' : 'Schrijf je <span class="serif">in</span>'}</h2>
         <div class="formerror"></div>
         <div class="row">${fixed}</div>
         ${ev.fields.map(inputFor).join('')}
@@ -228,12 +228,12 @@
   function thanksHtml(ev, r) {
     const onWait = r.status === 'wachtlijst';
     return `<div class="card center">
-      <div class="bigicon ${onWait ? 'wait' : 'ok'}" aria-hidden="true">${onWait ? '⏳' : '✓'}</div>
+      <span class="script-big" aria-hidden="true">${onWait ? 'even geduld' : 'tot dan!'}</span>
       ${onWait
-        ? `<h1>Je staat op de wachtlijst, ${esc(r.first_name)}</h1>
+        ? `<h1>Je staat op de wachtlijst, <b>${esc(r.first_name)}</b></h1>
            <p><strong>${esc(ev.title)}</strong> is vol. Je staat op <strong>plek ${esc(r.position)}</strong> van de wachtlijst.
            Zodra er een plek vrijkomt, krijg je die automatisch en ontvang je een e-mail.</p>`
-        : `<h1>Bedankt${r.first_name ? ', ' + esc(r.first_name) : ''}!</h1>
+        : `<h1>Bedankt${r.first_name ? ', <b>' + esc(r.first_name) + '</b>' : ''}!</h1>
            <p>Je bent aangemeld voor <strong>${esc(ev.title)}</strong>.</p>`}
       ${eventMeta(ev)}
       ${r.email ? `<p class="muted">We hebben een bevestiging gestuurd naar <strong>${esc(r.email)}</strong>. Daarin staat ook een link om je af te melden. Niets ontvangen? Kijk in je spammap.</p>` : ''}
@@ -324,13 +324,13 @@
     function render(reg, ev, done) {
       let body;
       if (reg.status === 'afgemeld') {
-        body = `<div class="bigicon" aria-hidden="true">👋</div>
+        body = `<span class="script-big" aria-hidden="true">tot ziens</span>
           <h1>${done ? 'Je bent afgemeld' : 'Je bent al afgemeld'}</h1>
           <p>Je staat niet meer ingeschreven voor <strong>${esc(ev.title)}</strong>.${done ? ' Je ontvangt hiervan een bevestiging per e-mail.' : ''}</p>
           ${ev.published ? `<p class="muted small">Toch weer van gedachten veranderd? <a href="evenement.html?e=${encodeURIComponent(ev.slug)}">Meld je opnieuw aan</a>.</p>` : ''}`;
       } else {
         const onWait = reg.status === 'wachtlijst';
-        body = `<h1>${onWait ? 'Van de wachtlijst af?' : 'Afmelden?'}</h1>
+        body = `<h1>${onWait ? 'Van de <b>wachtlijst</b> af?' : 'Toch <b>afmelden</b>?'}</h1>
           <p>Hoi ${esc(reg.first_name)}, je ${onWait ? `staat op plek ${esc(reg.position)} van de wachtlijst` : 'bent aangemeld'} voor <strong>${esc(ev.title)}</strong>.</p>
           ${eventMeta(ev)}
           <div class="formerror"></div>

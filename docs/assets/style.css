@@ -18,6 +18,28 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Mr Dafoe";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/mr-dafoe-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2-variations");
+}
+
 :root {
   color-scheme: dark;
   --bg: #141312;
@@ -35,6 +57,9 @@
   --pink: #c98a82;
   --radius: 4px;
   --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --script: "Mr Dafoe", "Brush Script MT", cursive;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -293,3 +318,140 @@ details.cancelled .tablewrap { margin-top: 16px; opacity: .7; }
 .btn:disabled { opacity: .55; cursor: progress; }
 .table th:last-child { min-width: 1px; }
 .sheetnote { margin-top: 30px; }
+
+
+/* =====================================================================
+   Typografie v2 — spelen met vier lettertypes:
+   Inter Tight (zwaar én dun), Instrument Serif cursief (accentwoorden),
+   Mr Dafoe (handtekening in lime) en JetBrains Mono (kleine labels).
+   ===================================================================== */
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.num { font-family: var(--mono); font-weight: 400; color: var(--faint); letter-spacing: 0; }
+
+/* kleine labels in mono */
+.label, .meta, .badge, .pill, .go, .back, .btn, .linkbtn, .topbar nav a, .topcta,
+.sectionhead span, .stats span, .table th, .datebox .m, .cornerrow, .kicker,
+.footrow, .loading, .tile span, .label-side, .opt {
+  font-family: var(--mono);
+}
+.btn, .pill, .badge, .go, .back { letter-spacing: .04em; }
+.label { font-size: .68rem; letter-spacing: .08em; font-weight: 500; }
+.meta { font-weight: 400; letter-spacing: .02em; font-size: .78rem; }
+
+/* kop: merk · omschrijving · menu · actie (zoals een agency-site) */
+.topbar .wrap { display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; }
+.brand { font-size: 1.15rem; letter-spacing: -.01em; text-transform: none; font-weight: 700; }
+.brand sup { font-size: .55em; font-weight: 500; margin-left: 1px; vertical-align: super; }
+.descr { margin: 0; font-size: .86rem; line-height: 1.2; color: var(--text); font-weight: 500; }
+.descr .serif { font-size: 1.12rem; color: var(--muted); }
+.topbar nav { justify-content: flex-start; }
+.topbar nav a, .linkbtn { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; font-weight: 500; letter-spacing: .04em; }
+.topcta {
+  color: #111; background: var(--lime); text-decoration: none; text-transform: uppercase; font-size: .72rem;
+  font-weight: 600; letter-spacing: .06em; padding: 9px 14px; border-radius: 999px; justify-self: end;
+}
+.topcta:hover { background: #e4ff74; }
+
+/* hero */
+main.wrap { overflow-x: clip; }
+.hero { position: relative; isolation: isolate; margin-bottom: 26px; padding-top: 10px; }
+.ghost {
+  position: absolute; z-index: -1; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  font-size: clamp(9rem, 33vw, 30rem); font-weight: 800; letter-spacing: -.05em; line-height: 1;
+  color: rgba(242, 240, 233, .035); white-space: nowrap; pointer-events: none; user-select: none;
+}
+.kicker { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #cfcbc2; margin: 0 0 22px; }
+.display { text-transform: none; margin: 0; letter-spacing: -.035em; line-height: .86; font-size: clamp(3.6rem, 9.4vw, 8rem); }
+.display span { display: block; }
+.d-heavy { font-weight: 800; text-transform: uppercase; }
+.d-serif { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: -.02em; line-height: .82; padding-left: .9em; color: #e7e3da; }
+.d-thin { font-weight: 200; text-transform: uppercase; }
+.d-thin b { font-weight: 800; color: var(--lime); }
+.hero-visual { position: relative; }
+.tile { position: relative; }
+.tile span {
+  position: absolute; left: 10px; bottom: 10px; font-size: .64rem; text-transform: uppercase; letter-spacing: .08em;
+  color: #f6efe8; background: rgba(20, 19, 18, .55); padding: 3px 6px; border-radius: 2px;
+}
+.signature {
+  position: absolute; right: -2%; bottom: -14%; z-index: 2; pointer-events: none;
+  font-family: var(--script); color: var(--lime); font-size: clamp(5rem, 11vw, 10rem); line-height: 1;
+  transform: rotate(-9deg); text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+.cornerrow {
+  display: flex; justify-content: space-between; font-size: .76rem; color: var(--muted);
+  margin: 0 0 90px; padding-top: 18px;
+}
+.cornerrow a { color: var(--text); text-decoration: none; }
+.cornerrow a:hover { color: var(--lime); }
+
+/* statement */
+.statement { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 40px; margin: 0 0 110px; align-items: start; }
+.label-side { margin: 10px 0 0; font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); line-height: 1.6; }
+.bigtext { margin: 0; font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.06; letter-spacing: -.025em; font-weight: 500; }
+.bigtext .serif { color: var(--lime); font-size: 1.08em; }
+
+/* lijst met runs */
+.sectionhead h2 { font-family: var(--font); font-size: 1rem; letter-spacing: .02em; }
+.sectionhead .num { margin-right: 6px; }
+.eventrow { grid-template-columns: 120px 1fr auto; }
+.datebox .d { font-weight: 200; font-size: 3.4rem; letter-spacing: -.04em; }
+.datebox .m { font-weight: 500; letter-spacing: .06em; font-size: .72rem; }
+.eventrow h3 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; }
+.eventrow p { font-family: var(--mono); font-size: .78rem; letter-spacing: .01em; }
+.go { text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+
+/* evenementpagina */
+.event h1 { font-weight: 800; letter-spacing: -.035em; }
+.facts strong { font-weight: 500; }
+.formcard { overflow: visible; }
+.formcard > h2 { position: relative; font-weight: 300; font-size: 2rem; text-transform: none; letter-spacing: -.02em; }
+.formcard > h2 .serif { font-size: 1.15em; color: var(--lime); }
+.desc { font-size: 1.05rem; }
+.desc p:first-child { font-size: 1.3rem; line-height: 1.35; letter-spacing: -.01em; color: var(--text); }
+
+/* bedankt en afmelden */
+.card.center h1 { font-weight: 300; text-transform: none; letter-spacing: -.025em; }
+.card.center h1 b { font-weight: 800; }
+.script-big { display: block; font-family: var(--script); color: var(--lime); font-size: clamp(4rem, 12vw, 7rem); line-height: .9; transform: rotate(-6deg); margin: -10px 0 14px; }
+
+/* voet */
+.footer .wrap { display: block; border-top: 1px solid var(--line); padding-top: 34px; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.footbig { margin: 0 0 26px; font-size: clamp(1.8rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em; color: var(--text); font-weight: 200; text-transform: uppercase; }
+.footbig .serif { color: var(--muted); }
+.footbig b { font-weight: 800; color: var(--lime); }
+.footrow { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .72rem; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+
+/* beheer */
+body.admin h1 { font-weight: 800; letter-spacing: -.03em; }
+.stats strong { font-weight: 200; font-size: 2.8rem; letter-spacing: -.04em; }
+
+@media (max-width: 900px) {
+  .topbar .wrap { grid-template-columns: auto 1fr auto; gap: 14px; }
+  .topbar nav { display: none; }
+  .statement { grid-template-columns: 1fr; gap: 14px; margin-bottom: 70px; }
+  .signature { bottom: -22%; right: 0; }
+  .cornerrow { margin-bottom: 64px; }
+  body.admin .topbar nav { display: flex; }
+}
+@media (max-width: 560px) {
+  .descr { font-size: .72rem; }
+  .descr .serif { font-size: .95rem; }
+  .eventrow { grid-template-columns: 70px 1fr; }
+  .datebox .d { font-size: 2.6rem; }
+  .d-serif { padding-left: .5em; }
+  .topcta { padding: 8px 11px; font-size: .66rem; }
+}
+
+/* fijnstelling hero */
+.ghost { top: 50%; font-size: clamp(8rem, 25vw, 23rem); color: rgba(242, 240, 233, .028); }
+.d-serif { padding-left: .55em; font-size: 1.06em; }
+.tile span { top: 10px; bottom: auto; }
+.signature { bottom: -4%; right: -1%; }
+.cornerrow { padding-top: 34px; }
+@media (max-width: 560px) {
+  .tile span { font-size: .5rem; left: 6px; top: 6px; padding: 2px 4px; white-space: nowrap; }
+  .sectionhead { flex-wrap: wrap; gap: 6px; }
+  .sectionhead span { font-size: .66rem; }
+}
+details.cancelled { margin-top: 34px; }

@@ -9,6 +9,7 @@
 <meta name="description" content="Meld je aan voor de evenementen van Eross Running Club.">
 <title>Eross Running Club · Evenementen</title>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <script src="config.js"></script>
@@ -16,22 +17,40 @@
 </head>
 <body class="public" data-page="home">
 <header class="topbar"><div class="wrap">
-  <a class="brand" href="./">Eross Running Club</a>
+  <a class="brand" href="./">Eross<sup>®</sup></a>
+  <p class="descr">Running club<br><span class="serif">est. 2026</span></p>
   <nav><a href="./">Evenementen</a></nav>
+  <a class="topcta" href="./#events-section">Doe mee</a>
 </div></header>
 <main class="wrap" id="app">
 <section class="hero">
-  <div>
-    <p class="eyebrow">The street · The club · The connection</p>
-    <h1 class="display">Eross<br>Running<br>Club <span class="lime">EST26</span></h1>
+  <div class="ghost" aria-hidden="true">Eross</div>
+  <div class="hero-text">
+    <p class="kicker"><span class="num">(01)</span> The street · The club · The connection</p>
+    <h1 class="display"><span class="d-heavy">Eross</span><span class="d-serif">running</span><span class="d-thin">club <b>est26</b></span></h1>
   </div>
-  <div class="mosaic" aria-hidden="true"><div class="tile t-pink"></div><div class="tile t-black"></div><div class="tile t-red"></div></div>
+  <div class="hero-visual">
+    <div class="mosaic" aria-hidden="true">
+      <div class="tile t-pink"><span>The street</span></div>
+      <div class="tile t-black"><span>The club</span></div>
+      <div class="tile t-red"><span>The connection</span></div>
+    </div>
+    <span class="signature" aria-hidden="true">Eross</span>
+  </div>
 </section>
-<section>
-  <div class="sectionhead"><h2>Evenementen</h2><span id="eventCount"></span></div>
+<div class="cornerrow"><span>©2026</span><a href="#events-section">Scroll naar de runs ↓</a></div>
+<section class="statement">
+  <p class="label-side"><span class="num">(Over)</span><br>De club</p>
+  <p class="bigtext">Hardlopen is <span class="serif">beter</span> samen. Kies hieronder een run, schrijf je in en loop mee: van je eerste kilometer tot je volgende <span class="serif">persoonlijk record.</span></p>
+</section>
+<section id="events-section">
+  <div class="sectionhead"><h2><span class="num">(02)</span> Evenementen</h2><span id="eventCount"></span></div>
   <div id="events"></div>
 </section>
 </main>
-<footer class="footer"><div class="wrap"><span>The street · The club · The connection</span><span>Eross Running Club · EST26</span></div></footer>
+<footer class="footer"><div class="wrap">
+  <p class="footbig"><span class="serif">the street,</span> the club, <b>the connection</b></p>
+  <div class="footrow"><span>©2026 Eross Running Club</span><span>Est26</span></div>
+</div></footer>
 </body>
 </html>

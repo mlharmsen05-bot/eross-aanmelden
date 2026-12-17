@@ -100,8 +100,17 @@ je zelf aan. Kijk ook even in de Google Sheet: daar verschijnt de aanmelding.
 ## Vormgeving
 
 Huisstijl Eross Running Club: bijna-zwart `#141312`, gebroken wit `#f2f0e9`, lime `#d6f25c`,
-baanrood `#e2553e` en baanroze `#c98a82`; lettertype Inter Tight (meegeleverd, geen verbinding
-met Google Fonts nodig). De baanlijnen in `docs/assets/track-*.svg` zijn zelf getekend.
+baanrood `#e2553e` en baanroze `#c98a82`.
+
+Lettertypes (alle vier meegeleverd, dus geen verbinding met Google Fonts nodig; vrije OFL-licentie):
+
+| Lettertype | Waar |
+|---|---|
+| **Inter Tight**, zwaar én dun | koppen, tekst, het grote woordmerk |
+| **Instrument Serif**, cursief | accentwoorden zoals *running*, *beter*, *the street* |
+| **Mr Dafoe**, handschrift in lime | de handtekening "Eross", "tot dan!" |
+| **JetBrains Mono** | kleine labels, menu, knoppen, data |
+ De baanlijnen in `docs/assets/track-*.svg` zijn zelf getekend.
 Kleuren aanpassen: bovenaan `docs/assets/style.css`.
 
 ## Bestanden
