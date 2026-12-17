@@ -71,9 +71,39 @@ klik op het potloodje, plak de URL tussen de aanhalingstekens en kies **Commit c
    Er staan geen wachtwoorden of persoonsgegevens in de code: die staan in Google.
 2. Ga naar **Settings → Pages**, kies bij *Source* **Deploy from a branch**,
    branch **main**, map **/docs**, en klik op **Save**.
-3. Na een paar minuten staat de site op
-   **https://mlharmsen05-bot.github.io/eross-aanmelden/**
-   en het beheer op **https://mlharmsen05-bot.github.io/eross-aanmelden/beheer.html**.
+3. Na een paar minuten staat de site tijdelijk op
+   `https://mlharmsen05-bot.github.io/eross-aanmelden/`. Zodra het domein (stap 4b) werkt,
+   stuurt GitHub dat adres automatisch door naar **https://eross.nl**.
+
+### 4b. Eigen domein eross.nl koppelen
+
+Het bestand `docs/CNAME` vertelt GitHub al dat de site op `eross.nl` hoort.
+Bij de partij waar je eross.nl hebt geregistreerd (bijv. TransIP, Mijndomein, Strato),
+stel je in het **DNS-beheer** deze records in:
+
+| Type | Naam | Waarde |
+|---|---|---|
+| A | `@` (eross.nl zelf) | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `mlharmsen05-bot.github.io` |
+
+- Verwijder **bestaande A-, AAAA- en www-records** die naar een andere website wijzen
+  (bijvoorbeeld een parkeerpagina van de registrar).
+- Laat **MX- en TXT-records voor e-mail staan**, anders werkt mail op @eross.nl niet meer.
+- Ga daarna in GitHub naar **Settings → Pages**: bij *Custom domain* staat `eross.nl`.
+  Wacht tot de DNS-controle groen is (minuten tot een paar uur) en zet dan
+  **Enforce HTTPS** aan.
+- Aanbevolen: verifieer het domein in je GitHub-account
+  (**profielfoto → Settings → Pages → Add a domain**). GitHub geeft dan een TXT-record om toe
+  te voegen. Zo kan niemand anders eross.nl aan een eigen GitHub-site koppelen.
+
+Klaar: de site staat op **https://eross.nl** en het beheer op **https://eross.nl/beheer.html**.
 
 ### 5. Testen
 
@@ -91,8 +121,8 @@ je zelf aan. Kijk ook even in de Google Sheet: daar verschijnt de aanmelding.
 - **Code.gs aangepast?** Opslaan alleen is niet genoeg: kies **Implementeren →
   Implementaties beheren → potloodje → Versie: Nieuwe versie → Implementeren**.
   De URL blijft dan hetzelfde.
-- **Ander webadres** (bijvoorbeeld een eigen domein)? Pas `SITE_URL` bovenaan `Code.gs` aan,
-  anders wijzen de afmeldlinks in de mails naar het oude adres.
+- **Ander webadres?** `SITE_URL` bovenaan `Code.gs` staat op `https://eross.nl/`; de
+  afmeldlinks in de mails gebruiken dat adres. Wijzig je het domein, pas dan ook `docs/CNAME` aan.
 - **Wachtwoord vergeten of wijzigen?** Kies in de Sheet opnieuw **Eross → Installeren**.
 - **Privacy (AVG):** vermeld in de omschrijving van een evenement waarvoor je de gegevens
   gebruikt, en verwijder oude aanmeldingen als je ze niet meer nodig hebt.

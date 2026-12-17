@@ -14,7 +14,7 @@ const CONFIG = {
   SITE_TAGLINE: 'The street · The club · The connection',
   SITE_EST: 'EST26',
   // Adres van de website (GitHub Pages), met / aan het eind. Wordt gebruikt voor de afmeldlinks.
-  SITE_URL: 'https://mlharmsen05-bot.github.io/eross-aanmelden/',
+  SITE_URL: 'https://eross.nl/',
   TIMEZONE: 'Europe/Amsterdam',
   // Leeg = antwoorden op mails gaan naar dit Gmail-account zelf.
   REPLY_TO: '',
