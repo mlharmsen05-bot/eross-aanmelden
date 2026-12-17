@@ -16,7 +16,9 @@
   async function api(action, payload) {
     const url = CONFIG.API_URL;
     if (!url) {
-      const e = new Error('De website is nog niet gekoppeld aan Google. Vul de web-app-URL in docs/config.js in.');
+      // Voor de beheerder: vul de web-app-URL in docs/config.js in. Bezoekers zien een nette melding.
+      console.warn('Eross: API_URL in docs/config.js is nog leeg.');
+      const e = new Error('Aanmelden is nog niet geopend. Binnenkort vind je hier de eerste runs.');
       e.code = 'config';
       throw e;
     }
@@ -108,6 +110,14 @@
 
   /* ---------------- homepage ---------------- */
 
+  function soonHtml() {
+    return `<div class="soon">
+      <span class="soon-label">Binnenkort</span>
+      <p class="soon-title">De eerste runs staan <span class="serif lime">bijna</span> klaar.</p>
+      <p class="soon-text">We plannen de eerste evenementen van Eross Running Club. Volg ons op Instagram en hou deze pagina in de gaten: zodra de inschrijving opent, staan ze hier.</p>
+    </div>`;
+  }
+
   async function pageHome(root) {
     const list = root.querySelector('#events');
     const count = root.querySelector('#eventCount');
@@ -129,10 +139,11 @@
             <div><h3>${esc(ev.title)}</h3>${sub ? `<p>${sub}</p>` : ''}${tag}</div>
             <span class="go">Aanmelden →</span>
           </a>`;
-      }).join('') : '<p class="empty-state">Er staan op dit moment geen evenementen open voor aanmelding. Kom snel terug!</p>';
+      }).join('') : soonHtml();
+      if (!events.length) count.textContent = '';
     } catch (err) {
       count.textContent = '';
-      list.innerHTML = errorBox(err);
+      list.innerHTML = err.code === 'config' ? soonHtml() : errorBox(err);
     }
   }
 

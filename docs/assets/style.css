@@ -151,6 +151,14 @@ code { background: var(--bg-3); color: var(--text); padding: 1px 6px; border-rad
 .eventrow p { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
 .go { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; color: var(--text); white-space: nowrap; }
 .empty-state { padding: 40px 0; color: var(--muted); }
+.soon { padding: 44px 0 48px; border-bottom: 1px solid var(--line); max-width: 760px; }
+.soon-label {
+  display: inline-block; font-family: var(--mono); font-size: .74rem; letter-spacing: .14em;
+  text-transform: uppercase; color: #111; background: var(--lime); padding: 5px 10px; border-radius: 999px;
+}
+.soon-title { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 600; margin: 20px 0 14px; }
+.soon-title .serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.soon-text { color: var(--muted); font-size: 1.02rem; line-height: 1.6; margin: 0; max-width: 560px; }
 
 /* ---------- evenementpagina ---------- */
 .back {
