@@ -115,6 +115,7 @@
       <span class="soon-label">Binnenkort</span>
       <p class="soon-title">De eerste runs staan <span class="serif lime">bijna</span> klaar.</p>
       <p class="soon-text">We plannen de eerste evenementen van Eross Running Club. Volg ons op Instagram en hou deze pagina in de gaten: zodra de inschrijving opent, staan ze hier.</p>
+      <a class="btn primary soon-btn" href="https://www.instagram.com/eross.rc/" target="_blank" rel="noopener">Volg @eross.rc op Instagram</a>
     </div>`;
   }
 
